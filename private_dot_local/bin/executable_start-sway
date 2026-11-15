@@ -6,9 +6,11 @@ export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 export GTK_THEME=Adwaita:dark
 export MOZ_ENABLE_WAYLAND=1
 
+eval "$(/usr/bin/keychain --eval --noask --quiet "${USER}@$(uname -n)")"
+
 # Uncomment for logging
-#exec dbus-run-session sway -d > "/home/zyzyx/git/linuxFix/sway.log" 2>&1
+exec dbus-run-session sway --unsupported-gpu -d > "/home/zyzyx/.local/bin/sway.log" 2>&1
 
 # for no logging
-exec dbus-run-session sway --unsupported-gpu -d > /dev/null 2>&1
+#exec dbus-run-session sway --unsupported-gpu -d > /dev/null 2>&1
 
