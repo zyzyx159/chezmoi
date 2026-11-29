@@ -15,11 +15,6 @@ if [ -d "run/user/$(id -u)" ]; then
     export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 fi
 
-# Ensure a D-Bus session is started and exported
-#if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
-#    eval $(dbus-launch --sh-syntax --exit-with-session)
-#fi
-
 # initialize Zsh's completion system
 autoload -U compinit && compinit
 
@@ -49,19 +44,14 @@ export PATH="$PATH:$HOME/.fzf/bin"
 export PATH="$PATH:$HOME/.cargo/env"
 export PATH="$PATH:$HOME/go/bin"
 
-# multiple version of Python
-#export PATH="$HOME/.pyenv/bin:$PATH"
-#eval "$(pyenv init --path)"
-#eval "$(pyenv virtualenv-init -)"
-
 # environment variables
 export EDITOR=nvim
 export VISUAL=nvim
 export SUDO_EDITOR=nvim
 
-# for perl
-LC_CTYPE=en_US.UTF-8
-LC_ALL=en_US.UTF-8
+# for perl - I don't think I use this any more
+#LC_CTYPE=en_US.UTF-8
+#LC_ALL=en_US.UTF-8
 
 # Custom aliases
 if [ "$TERM" = "xterm-kitty" ] && command -v kitty >/dev/null 2>&1; then
@@ -172,10 +162,8 @@ fetch
 
 # load keychain and sshkey
 eval "$(keychain add --eval $USER@$HOST)"
-eval `keychain --eval $USER@$HOST`
 
 # Stuff for sway to make ask-pass work
-export SSH_ASKPASS='/usr/local/bin/yad-ssh-askpass'
 export DISPLAY=:0  # Dummy value to trick SSH into using the graphical prompt
 
 source <(fzf --zsh)
