@@ -17,7 +17,7 @@ exec setxkbmap -query || true
 ### Variables
 #
 # Logo key. Use Mod1 for Alt.
-set $mod Mod4
+set $mod Mod1
 # Home row direction keys, like vim
 set $left h
 set $down j
@@ -99,7 +99,7 @@ bindsym $mod+Shift+$right move right
 #
 # screen lock
 #
-#bindsym $mod+l exec swaylock -c 000000
+bindsym mod4+l exec swaylock -c 000000
 
 #
 # Utilities:
