@@ -5,5 +5,5 @@ fi
 
 # Initialize keychain if installed.
 if (( $+commands[keychain] )); then
-  eval "$(keychain --eval --quite)"
+  eval "$(keychain --eval --quiet)"
 fi
