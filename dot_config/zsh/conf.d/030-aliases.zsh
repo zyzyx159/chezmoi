@@ -5,6 +5,7 @@ alias fetch="fastfetch" #whatever version of fetch I am using right now
 alias lz="lazygit"
 alias vi="nvim"
 alias swandy="bash ~/.local/bin/switch-andy.sh"
+alias cdr='cd "$(git rev-parse --show-toplevel)"'
 
 # Kitty ssh
 if [ "$TERM" = "xterm-kitty" ] && command -v kitty >/dev/null 2>&1; then
